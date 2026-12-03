@@ -1,2 +1,2 @@
-# portfolio-website
-responsive portfolio website
+# Portfolio website
+

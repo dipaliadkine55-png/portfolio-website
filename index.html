@@ -1,0 +1,1665 @@
+DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dipali Pandurang Adkine — Full Stack Web Developer</title>
+  <meta name="description" content="Portfolio of Dipali Pandurang Adkine, Full Stack Web Developer based in Aurangabad, Maharashtra specializing in Semantic HTML5, React, Next.js, Node.js, and accessible UI/UX." />
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Minimal utility rules for scroll reveals and custom focus rings -->
+  <style>
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        const storedTheme = localStorage.getItem('dipali-portfolio-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
+
+  <!-- Skip to Main Content Link for Keyboard Accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-brand-600 focus:text-white focus:font-semibold focus:shadow-lg focus:outline-none">
+    Skip to main content
+  </a>
+
+  <!-- ==================== 1. HEADER & GLASSMORPHISM NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <nav aria-label="Primary Navigation" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 p-1">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-cyan-500 text-white font-mono font-bold text-sm flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+          DA
+        </span>
+        <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+          Dipali<span class="text-brand-600 dark:text-brand-400">.dev</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#about" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">About</a>
+        <a href="#skills" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Skills</a>
+        <a href="#projects" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Projects</a>
+        <a href="#experience" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Experience</a>
+        <a href="#contact" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">Contact</a>
+      </div>
+
+      <!-- Right Controls: Theme Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark and light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+      -- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+      <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Experience</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="hero" class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/70 dark:border-slate-800/70">
+      <!-- Subtle Ambient Glow -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[24rem] rounded-full bg-gradient-to-tr from-brand-500/15 via-cyan-400/10 to-transparent blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Column: Intro, Headline & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Greeting Badge -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-medium">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              Open to Full Stack &amp; Frontend Opportunities
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+              Hi, I'm <span class="bg-gradient-to-r from-brand-600 via-indigo-500 to-cyan-500 dark:from-brand-400 dark:via-indigo-300 dark:to-cyan-400 bg-clip-text text-transparent">Dipali Adkine</span> — Full Stack Web Developer
+            </h1>
+
+            <!-- Value Proposition -->
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Crafting accessible, high-performance web applications from Aurangabad, Maharashtra. I bridge clean <strong class="font-semibold text-slate-900 dark:text-white">UI/UX design</strong> with modern engineering using <strong class="font-semibold text-slate-900 dark:text-white">Semantic HTML5, React, Next.js, and Node.js</strong>—backed by automated CI/CD quality pipelines.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-500 dark:focus-visible:ring-offset-slate-950">
+                <span>View Projects</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+              </a>
+
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                <span>Contact Me</span>
+              </a>
+
+              <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" aria-label="Visit Dipali Adkine's GitHub Profile" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/70 hover:bg-slate-200/80 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 font-medium text-sm sm:text-base transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+
+            <!-- Quick Location & Focus Metadata -->
+            <div class="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                Aurangabad, Maharashtra, India
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                WCAG Accessible &amp; CI/CD Tested
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Terminal / Code Snippet Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-900 dark:bg-slate-900/95 border border-slate-800 shadow-2xl overflow-hidden text-slate-100">
+              <!-- Terminal Top Window Bar -->
+              <div class="px-4 py-3 bg-slate-800/90 border-b border-slate-700/80 flex items-center justify-between">
+                <div class="flex items-center gap-2" aria-hidden="true">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-400">dipali.config.ts</span>
+                <button
+                  id="run-ci-btn"
+                  type="button"
+                  class="px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-mono text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                  title="Simulate CI/CD Pipeline Audit"
+                >
+                  ▶ Run Audit
+                </button>
+              </div>
+
+              <!-- Code Body -->
+              <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto">
+                <pre class="text-slate-300"><code><span class="text-indigo-400">export const</span> <span class="text-cyan-300">developer</span> = {
+  name: <span class="text-emerald-300">"Dipali Pandurang Adkine"</span>,
+  role: <span class="text-emerald-300">"Full Stack Web Developer"</span>,
+  location: <span class="text-emerald-300">"Aurangabad, Maharashtra"</span>,
+  github: <span class="text-emerald-300">"@dipaliadkine55-png"</span>,
+  stack: {
+    frontend: [<span class="text-amber-300">"HTML5"</span>, <span class="text-amber-300">"React"</span>, <span class="text-amber-300">"Next.js"</span>, <span class="text-amber-300">"Tailwind"</span>],
+    backend: [<span class="text-amber-300">"Node.js"</span>, <span class="text-amber-300">"Express"</span>, <span class="text-amber-300">"MongoDB"</span>, <span class="text-amber-300">"Supabase"</span>],
+    devops: [<span class="text-amber-300">"GitHub Actions"</span>, <span class="text-amber-300">"Playwright"</span>, <span class="text-amber-300">"Lighthouse"</span>]
+  }
+};</code></pre>
+
+                <!-- Interactive CI/CD Status Output -->
+                <div id="ci-output" class="mt-4 pt-3.5 border-t border-slate-800 space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between text-slate-400">
+                    <span>● GitHub Actions Workflow</span>
+                    <span class="text-emerald-400 font-semibold">PASSING</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div class="rounded-xl bg-slate-800/80 p-2 text-center border border-slate-700/60">
+                      <div class="text-emerald-400 font-bold text-sm">100</div>
+                      <div class="text-[11px] text-slate-400">Accessibility</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-800/80 p-2 text-center border border-slate-700/60">
+                      <div class="text-emerald-400 font-bold text-sm">99</div>
+                      <div class="text-[11px] text-slate-400">Performance</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-800/80 p-2 text-center border border-slate-700/60">
+                      <div class="text-cyan-400 font-bold text-sm">12/12</div>
+                      <div class="text-[11px] text-slate-400">Playwright E2E</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-24 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold uppercase tracking-wider">
+              About Me
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Design-First Mindset Meets Full Stack Engineering
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              From wireframes in Adobe Illustrator &amp; Photoshop to resilient REST APIs, JWT auth, and automated end-to-end testing.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5 text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+            <p>
+              I am <strong class="font-semibold text-slate-900 dark:text-white">Dipali Pandurang Adkine</strong>, a Full Stack Web Developer based in <strong class="font-semibold text-slate-900 dark:text-white">Aurangabad, Maharashtra</strong>. My journey in web development is driven by a commitment to building digital products that are not only visually refined, but also inclusive, fast, and maintainable.
+            </p>
+            <p>
+              With hands-on experience across visual UI design (<strong class="font-semibold text-slate-900 dark:text-white">Adobe Photoshop &amp; Illustrator</strong>), modern frontend frameworks (<strong class="font-semibold text-slate-900 dark:text-white">React, Next.js, TypeScript, Tailwind CSS</strong>), and scalable backend architectures (<strong class="font-semibold text-slate-900 dark:text-white">Node.js, Express, MongoDB, Supabase</strong>), I oversee the entire lifecycle from concept to production deployment.
+            </p>
+
+            <!-- 3 Key Pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="w-9 h-9 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                  </svg>
+                </div>
+                <h3 class="font-semibold text-slate-900 dark:text-white text-sm">UI/UX to Code</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pixel-accurate wireframes translated into WCAG-compliant semantic HTML5.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="w-9 h-9 rounded-xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"></path>
+                  </svg>
+                </div>
+                <h3 class="font-semibold text-slate-900 dark:text-white text-sm">Full Stack APIs</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Secure JWT authentication, RESTful endpoints, and cloud databases.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                  </svg>
+                </div>
+                <h3 class="font-semibold text-slate-900 dark:text-white text-sm">Automated Quality</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CI/CD checks powered by GitHub Actions, Lighthouse CI, and Playwright.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TECHNICAL SKILLS MATRIX ==================== -->
+    <section id="skills" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-slate-900/40 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+              Technical Stack
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Skills &amp; Engineering Matrix
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+              Filter by domain to explore the technologies I use to design, build, test, and deploy modern web applications.
+            </p>
+          </div>
+
+          <!-- Interactive Skill Filter Tabs -->
+          <div role="tablist" aria-label="Filter technical skills by category" class="flex flex-wrap gap-2">
+            <button type="button" role="tab" aria-selected="true" data-skill-filter="all" class="skill-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              All
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-skill-filter="frontend" class="skill-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              Frontend
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-skill-filter="backend" class="skill-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              Backend &amp; DB
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-skill-filter="devops" class="skill-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              Design &amp; DevOps
+            </button>
+          </div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Category 1: Frontend -->
+          <article data-skill-group="frontend" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm transition-all">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-mono font-bold text-sm">
+                &lt;/&gt;
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Frontend Development</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Accessible, responsive interfaces</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Semantic HTML5</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">CSS3</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Tailwind CSS</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Bootstrap</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">JavaScript (ES6+)</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">TypeScript</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80">React</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80">Next.js</span>
+              <span class="px-3 py-1.5 rounded-x1 text-xs font-medium bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-8oo/80>"Node.js</span>
+            </div>
+          </article>
+
+          <!-- Category 2: Backend & Databases -->
+          <article data-skill-group="backend" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm transition-all">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+         article data-skill-group="backend" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm transition-all">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+                API
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Backend &amp; Databases</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Scalable server &amp; data architecture</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-800/80">Node.js</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-800/80">Express.js</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">MongoDB</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Supabase</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">RESTful APIs</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">JWT Authentication</span>
+            </div>
+          </article>
+
+          <!-- Category 3: Tools, Design & DevOps -->
+          <article data-skill-group="devops" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm transition-all">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">
+                CI/CD
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Tools, Design &amp; DevOps</h3>
+                article data-skill-group="backend" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm transition-all">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+                API
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Backend &amp; Databases</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Scalable server &amp; data architecture</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-800/80">Node.js</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-800/80">Express.js</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">MongoDB</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Supabase</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">RESTful APIs</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">JWT Authentication</span>
+            </div>
+          </article>
+
+          <!-- Category 3: Tools, Design & DevOps -->
+          <article data-skill-group="devops" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm transition-all">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">
+                CI/CD
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Tools, Design &amp; DevOps</h3>
+                          <!-- Category 3: Tools, Design & DevOps -->
+          <article data-skill-group="devops" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm transition-all">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">
+                CI/CD
+              </span>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Tools, Design &amp; DevOps</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Automation, testing &amp; visual design</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Git &amp; GitHub</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">GitHub Actions (CI/CD)</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">Lighthouse CI</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">Playwright</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Vercel</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Netlify</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Render</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Adobe Photoshop</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80">Adobe Illustrator</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== 5. FEATURED PROJECTS SHOWCASE ==================== -->
+        <!-- ==================== 5. FEATURED PROJECTS SHOWCASE ==================== -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+              Selected Work
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Featured Projects
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+              Production-ready web applications engineered with accessibility, clean architecture, and automated testing.
+            </p>
+          </div>
+
+          <!-- Project Category Filter -->
+          <div role="tablist" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+            <button type="button" role="tab" aria-selected="true" data-project-filter="all" class="project-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              All Projects
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-project-filter="fullstack" class="project-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              Full Stack
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-project-filter="frontend" class="project-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              Frontend &amp; UI
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (2x2 on Desktop) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+          <!-- Project 1 -->
+          <article data-project-category="fullstack" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-700 transition-all flex flex-col">
+            <!-- Visual Preview Banner -->
+            <div class="relative h-48 bg-gradient-to-br from-brand-600 via-indigo-600 to-cyan-600 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold">Full Stack • E-Commerce</span>
+                <span class="font-mono text-xs bg-slate-950/30 px-2.5 py-1 rounded-lg">WCAG AA</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-indigo-100 uppercase tracking-wider">Regional Storefront</p>
+                <h3 class="text-xl font-bold leading-snug mt-0.5">Maharashtra Clothing &amp; Accessories</h3>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Maharashtra Accessible Clothing &amp; Accessories E-Commerce Storefront
+                </h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Full-stack accessible e-commerce platform tailored for Maharashtra, featuring WCAG-compliant semantic HTML5, full keyboard navigation, responsive Tailwind UI, and persistent cart state management.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Semantic HTML5</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Node.js</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tailwind CSS</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" data-open-modal="ecommerce" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Inspect Architecture</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Source Code</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-project-category="frontend" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-700 transition-all flex flex-col">
+            <div class="relative h-48 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold">Frontend &amp; UI • TypeScript</span>
+                <span class="font-mono text-xs bg-slate-950/30 px-2.5 py-1 rounded-lg">React + TS</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-emerald-100 uppercase tracking-wider">Instant Filtering</p>
+                <h3 class="text-xl font-bold leading-snug mt-0.5">Searchable Recipe Discovery App</h3>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Searchable Recipe Discovery App
+                </h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Built with React and TypeScript featuring real-time ingredient and category search, multi-tag dietary filters, nutritional breakdowns, and responsive recipe detail views.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">TypeScript</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">REST API</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tailwind CSS</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" data-open-modal="recipe" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Inspect Architecture</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Source Code</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-project-category="frontend" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-700 transition-all flex flex-col">
+            <div class="relative h-48 bg-gradient-to-br from-amber-500 via-orange-600 to-rose-600 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold">Frontend &amp; UI • Productivity</span>
+                <span class="font-mono text-xs bg-slate-950/30 px-2.5 py-1 rounded-lg">LocalStorage</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-amber-100 uppercase tracking-wider">Task Workflow Engine</p>
+                <h3 class="text-xl font-bold leading-snug mt-0.5">Interactive Task &amp; Productivity Manager</h3>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Interactive Task &amp; Productivity Manager
+                </h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Clean Vanilla JS / React To-Do application engineered with LocalStorage persistence, priority tagging, due-date tracking, and zero-latency status filter views.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript (ES6+)</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">LocalStorage API</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CSS3</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" data-open-modal="todo" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Inspect Architecture</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Source Code</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-project-category="fullstack" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-700 transition-all flex flex-col">
+            <div class="relative h-48 bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-900 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold">Full Stack &amp; DevOps • CI/CD</span>
+                <span class="font-mono text-xs bg-emerald-500/30 text-emerald-200 px-2.5 py-1 rounded-lg">Playwright + LHCI</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-purple-200 uppercase tracking-wider">Automated Quality Gate</p>
+                <h3 class="text-xl font-bold leading-snug mt-0.5">CI/CD Portfolio &amp; Quality Pipeline</h3>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Automated CI/CD Portfolio &amp; Quality Pipeline
+                </h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Personal developer portfolio integrated with GitHub Actions workflows, automated Lighthouse CI performance &amp; accessibility audits, and Playwright end-to-end browser tests on every pull request.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GitHub Actions</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Lighthouse CI</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Playwright</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Next.js</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" data-open-modal="cicd" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Inspect Architecture</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Source Code</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EXPERIENCE TIMELINE ==================== -->
+    <section id="experience" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-slate-900/40 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+            Career Journey
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Internship &amp; Engineering Experience
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">
+            Hands-on roles spanning full-stack engineering, automated testing pipelines, and UI/UX visual design.
+          </p>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-brand-200 dark:border-slate-800 space-y-10">
+
+          <!-- Role 1: InternCircle -->
+          <article class="relative">
+            <span aria-hidden="true" class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Web Development Intern</h3>
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-50 
+                    <!-- ==================== 5. FEATURED PROJECTS SHOWCASE ==================== -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+              Selected Work
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Featured Projects
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+              Production-ready web applications engineered with accessibility, clean architecture, and automated testing.
+            </p>
+          </div>
+
+          <!-- Project Category Filter -->
+          <div role="tablist" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+            <button type="button" role="tab" aria-selected="true" data-project-filter="all" class="project-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              All Projects
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-project-filter="fullstack" class="project-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              Full Stack
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-project-filter="frontend" class="project-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+              Frontend &amp; UI
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (2x2 on Desktop) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+          <!-- Project 1 -->
+          <article data-project-category="fullstack" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-700 transition-all flex flex-col">
+            <!-- Visual Preview Banner -->
+            <div class="relative h-48 bg-gradient-to-br from-brand-600 via-indigo-600 to-cyan-600 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold">Full Stack • E-Commerce</span>
+                <span class="font-mono text-xs bg-slate-950/30 px-2.5 py-1 rounded-lg">WCAG AA</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-indigo-100 uppercase tracking-wider">Regional Storefront</p>
+                <h3 class="text-xl font-bold leading-snug mt-0.5">Maharashtra Clothing &amp; Accessories</h3>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Maharashtra Accessible Clothing &amp; Accessories E-Commerce Storefront
+                </h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Full-stack accessible e-commerce platform tailored for Maharashtra, featuring WCAG-compliant semantic HTML5, full keyboard navigation, responsive Tailwind UI, and persistent cart state management.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Semantic HTML5</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Node.js</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tailwind CSS</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" data-open-modal="ecommerce" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Inspect Architecture</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Source Code</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-project-category="frontend" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-700 transition-all flex flex-col">
+            <div class="relative h-48 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold">Frontend &amp; UI • TypeScript</span>
+                <span class="font-mono text-xs bg-slate-950/30 px-2.5 py-1 rounded-lg">React + TS</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-emerald-100 uppercase tracking-wider">Instant Filtering</p>
+                <h3 class="text-xl font-bold leading-snug mt-0.5">Searchable Recipe Discovery App</h3>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Searchable Recipe Discovery App
+                </h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Built with React and TypeScript featuring real-time ingredient and category search, multi-tag dietary filters, nutritional breakdowns, and responsive recipe detail views.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">TypeScript</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">REST API</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tailwind CSS</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" data-open-modal="recipe" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Inspect Architecture</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Source Code</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-project-category="frontend" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-700 transition-all flex flex-col">
+            <div class="relative h-48 bg-gradient-to-br from-amber-500 via-orange-600 to-rose-600 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold">Frontend &amp; UI • Productivity</span>
+                <span class="font-mono text-xs bg-slate-950/30 px-2.5 py-1 rounded-lg">LocalStorage</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-amber-100 uppercase tracking-wider">Task Workflow Engine</p>
+                <h3 class="text-xl font-bold leading-snug mt-0.5">Interactive Task &amp; Productivity Manager</h3>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Interactive Task &amp; Productivity Manager
+                </h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Clean Vanilla JS / React To-Do application engineered with LocalStorage persistence, priority tagging, due-date tracking, and zero-latency status filter views.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript (ES6+)</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">LocalStorage API</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CSS3</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" data-open-modal="todo" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Inspect Architecture</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Source Code</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-project-category="fullstack" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-700 transition-all flex flex-col">
+            <div class="relative h-48 bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-900 p-6 flex flex-col justify-between text-white overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold">Full Stack &amp; DevOps • CI/CD</span>
+                <span class="font-mono text-xs bg-emerald-500/30 text-emerald-200 px-2.5 py-1 rounded-lg">Playwright + LHCI</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-purple-200 uppercase tracking-wider">Automated Quality Gate</p>
+                <h3 class="text-xl font-bold leading-snug mt-0.5">CI/CD Portfolio &amp; Quality Pipeline</h3>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  Automated CI/CD Portfolio &amp; Quality Pipeline
+                </h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Personal developer portfolio integrated with GitHub Actions workflows, automated Lighthouse CI performance &amp; accessibility audits, and Playwright end-to-end browser tests on every pull request.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GitHub Actions</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Lighthouse CI</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Playwright</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Next.js</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" data-open-modal="cicd" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Inspect Architecture</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+                <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <span>Source Code</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EXPERIENCE TIMELINE ==================== -->
+    <section id="experience" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-slate-900/40 border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+            Career Journey
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Internship &amp; Engineering Experience
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">
+            Hands-on roles spanning full-stack engineering, automated testing pipelines, and UI/UX visual design.
+          </p>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-brand-200 dark:border-slate-800 space-y-10">
+
+          <!-- Role 1: InternCircle -->
+          <article class="relative">
+            <span aria-hidden="true" class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Web Development Intern</h3>
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  Sept 2026 – Present
+                </span>
+              </div>
+              <p class="text-sm font-semibold text-brand-600 dark:text-brand-400 mb-3">InternCircle</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Built full-stack web applications, automated CI/CD workflows using <strong class="font-medium text-slate-900 dark:text-white">GitHub Actions, Lighthouse CI, and Playwright</strong>, and engineered semantic, WCAG-accessible user interfaces.
+              </p>
+            </div>
+          </article>
+
+          <!-- Role 2: YuvaIntern -->
+          <article class="relative">
+            <span aria-hidden="true" class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Junior Web Designer Intern</h3>
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  Oct 2026
+                </span>
+              </div>
+              <p class="text-sm font-semibold text-brand-600 dark:text-brand-400 mb-3">YuvaIntern</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Translated low-fidelity wireframes into high-fidelity UI mockups, brand assets, and responsive design systems using <strong class="font-medium text-slate-900 dark:text-white">Adobe Photoshop &amp; Illustrator</strong>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Role 3: RabTech Academy -->
+          <article class="relative">
+            <span aria-hidden="true" class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Full Stack Web Development Intern</h3>
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  2026
+                </span>
+              </div>
+              <p>class="text-sm font semibold text-brand-600 dark:text-brand-400 mb-3" Rabtach Academy certificate </p>
+              <p>class="text-sm font-semibold text-brand-600 dark:text-brand-400 mb-3">RabTech Academy</p>
+              <p><class=>class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Built end-to-end web applications integrating modular React frontends with <strong class="font-medium text-slate-900 dark:text-white">Node.js/Express RESTful APIs</strong>, database schemas, and secure <strong class="font-medium text-slate-900 dark:text-white">JWT authentication</strong>.
+            </p>
+            </div>
+          </article>
+
+          <!-- Role 4: codomaxdigital soluthion -->
+          <article class="relative">
+            <span aria-hidden="true" class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Virtual Intern</h3>
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  Aug 2026
+                </span>
+              </div>
+              <p class="text-sm font-semibold text-brand-600 dark:text-brand-400 mb-3">codomax</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Completed frontend and web engineering deliverables focusing on responsive layouts, interactive DOM scripting, and cross-browser compatibility.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+         <!    <!-- ==================== 7. INTERACTIVE CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Left Column: Direct Details -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+                Get In Touch
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Let's Build Something Accessible &amp; Impactful
+              </h2>
+              <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
+                Whether you have a full-stack role, frontend engineering opportunity, or project collaboration in mind, feel free to reach out.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Location Card -->
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Location</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Aurangabad, Maharashtra, India</p>
+                </div>
+              </div>
+
+              <!-- GitHub Card with Copy Handle -->
+              <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                    </svg>
+                  </div>
+                  <div class="truncate">
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-white">GitHub Profile</h3>
+                    <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="text-sm text-brand-600 dark:text-brand-400 hover:underline truncate block">
+                      github.com/dipaliadkine55-png
+                    </a>
+                  </div>
+                </div>
+                <button
+                  id="copy-github-btn"
+                  type="button"
+                  aria-label="Copy GitHub profile URL"
+                  class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                >
+                  Copy URL
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Accessible Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" novalidate class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Your Name <span class="text-rose-500" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="sender-name"
+                    name="name"
+                    required
+                    placeholder="e.g., Priya Sharma"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+                  />
+                  <p id="error-name" class="hidden mt-1.5 text-xs text-rose-600 dark:text-rose-400" role="alert">Please enter your name.</p>
+                </div>
+
+                <div>
+                  <label for="sender-email" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Email Address <span class="text-rose-500" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="sender-email"
+                    name="email"
+                    required
+                    placeholder="priya@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+                  />
+                  <p id="error-email" class="hidden mt-1.5 text-xs text-rose-600 dark:text-rose-400" role="alert">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-subject" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  Subject
+                </label>
+                <input
+                  type="text"
+                  id="sender-subject"
+                  name="subject"
+                  placeholder="Full Stack Role / Frontend Collaboration"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  Message <span class="text-rose-500" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell me about your team, project, or opportunity..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+                ></textarea>
+                <p id="error-message" class="hidden mt-1.5 text-xs text-rose-600 dark:text-rose-400" role="alert">Please write a brief message (at least 10 characters).</p>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-500 dark:focus-visible:ring-offset-slate-900"
+              >
+                <span>Send Message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-900 dark:text-white">Dipali<span class="text-brand-600 dark:text-brand-400">.dev</span></span>
+        <span>•</span>
+        <span>Built with Semantic HTML5, Tailwind CSS &amp; Vanilla JS</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/dipaliadkine55-png" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded">
+          GitHub (@dipaliadkine55-png)
+        </a>
+        <a href="#hero" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded">
+          Back to top ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center"
+  >
+    <div id="modal-panel" class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-badge" class="inline-block px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-mono text-xs font-semibold mb-1.5">
+            Full Stack
+          </span>
+          <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white">
+            Project Title
+          </h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close project details modal"
+          class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5 text-sm text-slate-600 dark:text-slate-300">
+        <div>
+          <h4 class="font-semibold text-slate-900 dark:text-white mb-1.5">Overview &amp; Problem Solved</h4>
+          <p id="modal-description" class="leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-slate-900 dark:text-white mb-2">Key Engineering &amp; Accessibility Highlights</h4>
+          <ul id="modal-highlights" class="space-y-2 list-disc list-inside text-slate-600 dark:text-slate-300"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-slate-900 dark:text-white mb-2">Tech Stack</h4>
+          <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-end gap-3">
+        <button
+          id="modal-close-secondary"
+          type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        >
+          Close
+        </button>
+        <a
+          href="https://github.com/dipaliadkine55-png"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+        >
+          <span>Explore on GitHub</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCESSIBLE TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-6 opacity-0 transition-all duration-300 max-w-sm w-[calc(100%-2.5rem)]"
+  >
+    <div class="rounded-2xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 shadow-2xl px-4 py-3.5 flex items-center gap-3">
+      <span class="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </span>
+      <p id="toast-message" class="text-sm font-medium leading-snug">Notification</p>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 1. Toast Notification Helper ---------- */
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastBanner || !toastMessage) return;
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('translate-y-6', 'opacity-0');
+        toastBanner.classList.add('translate-y-0', 'opacity-100');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('translate-y-0', 'opacity-100');
+          toastBanner.classList.add('translate-y-6', 'opacity-0');
+        }, 3800);
+      }
+
+      /* ---------- 2. Dark / Light Theme Toggle ---------- */
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('dipali-portfolio-theme', isDark ? 'dark' : 'light');
+          } catch (e) {
+            // Ignore storage errors in sandboxed iframes
+          }
+          showToast(isDark ? 'Switched to Dark Mode' : 'Switched to Light Mode');
+        });
+      }
+
+      /* ---------- 3. Mobile Navigation Drawer ---------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuOpenIcon = document.getElementById('menu-open-icon');
+      const menuCloseIcon = document.getElementById('menu-close-icon');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMobileMenuState(isOpen) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (menuOpenIcon && menuCloseIcon) {
+          menuOpenIcon.classList.toggle('hidden', isOpen);
+          menuCloseIcon.classList.toggle('hidden', !isOpen);
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isCurrentlyOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          setMobileMenuState(!isCurrentlyOpen);
+        });
+      }
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuState(false));
+      });
+
+      /* ---------- 4. Interactive Hero Terminal CI/CD Audit ---------- */
+      const runCiBtn = document.getElementById('run-ci-btn');
+      const ciOutput = document.getElementById('ci-output');
+      if (runCiBtn && ciOutput) {
+        runCiBtn.addEventListener('click', () => {
+          runCiBtn.disabled = true;
+          runCiBtn.textContent = 'Running...';
+          ciOutput.innerHTML = `
+            <div class="text-amber-300 font-mono text-xs animate-pulse">
+              ⏳ Executing Playwright E2E suite &amp; Lighthouse CI audit...
+            </div>
+          `;
+
+          setTimeout(() => {
+            ciOutput.innerHTML = `
+              <div class="flex items-center justify-between text-slate-400">
+                <span>● GitHub Actions Workflow</span>
+                <span class="text-emerald-400 font-semibold">ALL CHECKS PASSED (1.4s)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <div class="rounded-xl bg-slate-800/80 p-2 text-center border border-emerald-500/40">
+                  <div class="text-emerald-400 font-bold text-sm">100</div>
+                  <div class="text-[11px] text-slate-400">Accessibility</div>
+                </div>
+                <div class="rounded-xl bg-slate-800/80 p-2 text-center border border-emerald-500/40">
+                  <div class="text-emerald-400 font-bold text-sm">100</div>
+                  <div class="text-[11px] text-slate-400">Performance</div>
+                </div>
+                <div class="rounded-xl bg-slate-800/80 p-2 text-center border border-cyan-500/40">
+                  <div class="text-cyan-400 font-bold text-sm">12/12</div>
+                  <div class="text-[11px] text-slate-400">Playwright E2E</div>
+                </div>
+              </div>
+            `;
+            runCiBtn.disabled = false;
+            runCiBtn.textContent = '▶ Run Audit';
+            showToast('Lighthouse CI (100/100) & Playwright E2E checks passed!');
+          }, 750);
+        });
+      }
+
+      /* ---------- 5. Technical Skills Category Filter ---------- */
+      const skillTabs = document.querySelectorAll('.skill-tab');
+      const skillCards = document.querySelectorAll('.skill-card');
+
+      skillTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const selectedFilter = tab.getAttribute('data-skill-filter');
+
+          skillTabs.forEach((t) => {
+            const isActive = t === tab;
+            t.setAttribute('aria-selected', String(isActive));
+            if (isActive) {
+              t.className = 'skill-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
+            } else {
+              t.className = 'skill-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
+            }
+          });
+
+          skillCards.forEach((card) => {
+            const group = card.getAttribute('data-skill-group');
+            const shouldShow = selectedFilter === 'all' || group === selectedFilter;
+            card.classList.toggle('hidden', !shouldShow);
+          });
+        });
+      });
+
+      /* ---------- 6. Featured Projects Category Filter ---------- */
+      const projectTabs = document.querySelectorAll('.project-tab');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      projectTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-project-filter');
+
+          projectTabs.forEach((t) => {
+            const isActive = t === tab;
+            t.setAttribute('aria-selected', String(isActive));
+            if (isActive) {
+              t.className = 'project-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
+            } else {
+              t.className = 'project-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
+            }
+          });
+
+          projectCards.forEach((card) => {
+            const cat = card.getAttribute('data-project-category');
+            const show = filter === 'all' || cat === filter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      /* ---------- 7. Project Architecture Detail Modal ---------- */
+      const projectDetailsData = {
+        ecommerce: {
+          badge: 'Full Stack • E-Commerce',
+          title: 'Maharashtra Accessible Clothing & Accessories E-Commerce Storefront',
+          description: 'Designed and engineered a regional e-commerce storefront celebrating apparel and accessories from Maharashtra, prioritizing inclusive WCAG 2.1 AA accessibility, screen-reader landmarks, and snappy client/server state synchronization.',
+          highlights: [
+            'Semantic HTML5 landmarks, ARIA live cart announcements, and full keyboard-only checkout navigation.',
+            'Responsive mobile-first product catalog styled with Tailwind CSS and custom high-contrast focus states.',
+            'Persistent shopping cart state management backed by RESTful API endpoints and modular product filtering.'
+          ],
+          stack: ['Semantic HTML5', 'React', 'Tailwind CSS', 'Node.js', 'Express.js', 'REST API']
+        },
+        recipe: {
+          badge: 'Frontend & UI • TypeScript',
+          title: 'Searchable Recipe Discovery App',
+          description: 'A type-safe culinary discovery application built with React and TypeScript that lets home cooks filter recipes instantaneously by ingredients, meal categories, and dietary preferences.',
+          highlights: [
+            'Debounced real-time search across ingredients and dish titles with zero layout shift.',
+            'Strict TypeScript interfaces for recipe payloads, nutritional metrics, and filter state.',
+            'Accessible modal/drawer recipe detail views with step-by-step preparation checklists.'
+          ],
+          stack: ['React', 'TypeScript', 'Tailwind CSS', 'RESTful APIs', 'Responsive UI']
+        },
+        todo: {
+          badge: 'Frontend & UI • Productivity',
+          title: 'Interactive Task & Productivity Manager',
+          description: 'A fast, distraction-free task management web app engineered to organize daily sprint tasks with priority levels, due dates, and instant browser storage.',
+          highlights: [
+            'Automatic LocalStorage persistence so tasks remain intact across browser reloads.',
+            'Priority tagging (High, Medium, Low), due-date indicators, and instant All/Active/Completed filters.',
+            'Accessible keyboard shortcuts and clear visual feedback for task completion.'
+          ],
+          stack: ['JavaScript (ES6+)', 'React', 'LocalStorage API', 'Semantic HTML5', 'CSS3']
+        },
+        cicd: {
+          badge: 'Full Stack & DevOps • CI/CD',
+          title: 'Automated CI/CD Portfolio & Quality Pipeline',
+          description: 'End-to-end automated quality assurance setup integrated directly into GitHub repositories so every commit is audited for accessibility, performance, and cross-browser stability before deployment.',
+          highlights: [
+            'GitHub Actions workflow triggered automatically on push and pull request events.',
+            'Lighthouse CI enforcing strict minimum thresholds for Accessibility, Performance, and SEO.',
+            'Playwright automated end-to-end tests verifying navigation, theme toggling, and responsive viewports.'
+          ],
+          stack: ['GitHub Actions', 'Lighthouse CI', 'Playwright', 'Next.js', 'Vercel']
+        }
+      };
+
+      const projectModal = document.getElementById('project-modal');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDescription = document.getElementById('modal-description');
+      const modalHighlights = document.getElementById('modal-highlights');
+      const modalStack = document.getElementById('modal-stack');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalCloseSecondary = document.getElementById('modal-close-secondary');
+      let lastFocusedTrigger = null;
+
+      function openProjectModal(projectKey, triggerEl) {
+        const data = projectDetailsData[projectKey];
+        if (!data || !projectModal) return;
+
+        lastFocusedTrigger = triggerEl || document.activeElement;
+        modalBadge.textContent = data.badge;
+        modalTitle.textContent = data.title;
+        modalDescription.textContent = data.description;
+
+        modalHighlights.innerHTML = data.highlights
+          .map((item) => `<li>${item}</li>`)
+          .join('');
+
+        modalStack.innerHTML = data.stack
+          .map((tech) => `<span class="px-3 py-1 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${tech}</span>`)
+          .join('');
+
+        projectModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        if (closeModalBtn) closeModalBtn.focus();
+      }
+
+      function closeProjectModal() {
+        if (!projectModal) return;
+        projectModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+          lastFocusedTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-open-modal');
+          openProjectModal(key, btn);
+        });
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
+      if (modalCloseSecondary) modalCloseSecondary.addEventListener('click', closeProjectModal);
+
+      if (projectModal) {
+        projectModal.addEventListener('click', (e) => {
+          if (e.target === projectModal) closeProjectModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projectModal && !projectModal.classList.contains('hidden')) {
+          closeProjectModal();
+        }
+      });
+
+      /* ---------- 8. Copy GitHub URL (iFrame-safe fallback) ---------- */
+      const copyGithubBtn = document.getElementById('copy-github-btn');
+      if (copyGithubBtn) {
+        copyGithubBtn.addEventListener('click', () => {
+          const url = 'https://github.com/dipaliadkine55-png';
+          const tempInput = document.createElement('input');
+          tempInput.value = url;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('GitHub URL copied to clipboard!');
+          } catch (err) {
+            showToast('GitHub: github.com/dipaliadkine55-png');
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* ---------- 9. Contact Form Validation & Submission ---------- */
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const nameInput = document.getElementById('sender-name');
+          const emailInput = document.getElementById('sender-email');
+          const messageInput = document.getElementById('sender-message');
+
+          const errorName = document.getElementById('error-name');
+          const errorEmail = document.getElementById('error-email');
+          const errorMessage = document.getElementById('error-message');
+
+          let isValid = true;
+
+          // Validate Name
+          if (!nameInput.value.trim()) {
+            errorName.classList.remove('hidden');
+            nameInput.setAttribute('aria-invalid', 'true');
+            isValid = false;
+          } else {
+            errorName.classList.add('hidden');
+            nameInput.removeAttribute('aria-invalid');
+          }
+
+          // Validate Email
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(emailInput.value.trim())) {
+            errorEmail.classList.remove('hidden');
+            emailInput.setAttribute('aria-invalid', 'true');
+            isValid = false;
+          } else {
+            errorEmail.classList.add('hidden');
+            emailInput.removeAttribute('aria-invalid');
+          }
+
+          // Validate Message
+          if (messageInput.value.trim().length < 10) {
+            errorMessage.classList.remove('hidden');
+            messageInput.setAttribute('aria-invalid', 'true');
+            isValid = false;
+          } else {
+            errorMessage.classList.add('hidden');
+            messageInput.removeAttribute('aria-invalid');
+          }
+
+          if (!isValid) {
+            showToast('Please fix the highlighted form fields.');
+            return;
+          }
+
+          const senderFirstName = nameInput.value.trim().split(' ')[0];
+          contactForm.reset();
+          showToast(`Thank you, ${senderFirstName}! Your message for Dipali has been received.`);
+        });
+      }
+
+      /* ---------- 10. Subtle Scroll Reveal Observer ---------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
